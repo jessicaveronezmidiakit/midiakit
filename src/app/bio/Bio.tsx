@@ -35,6 +35,7 @@ const INSTAGRAM_URL =
   "https://www.instagram.com/jessicaveronez?utm_source=ig_web_button_share_sheet&psln=ZDNlZDc0MzIxNw==";
 const TIKTOK_URL = "https://www.tiktok.com/@veronezjessica";
 const LINKEDIN_URL = "https://www.linkedin.com/in/jessicaveronez";
+const WHATSAPP_URL = "https://wa.me/554199378510";
 const ICON_COLOR = "#f6f0ea";
 
 type CupomCard = {
@@ -92,6 +93,17 @@ function TiktokIcon() {
       <path
         fill={ICON_COLOR}
         d="m12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+      />
+    </svg>
+  );
+}
+
+function WhatsAppIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg height={size} width={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.59 5.93L0 24l6.4-1.68a11.8 11.8 0 0 0 5.64 1.44h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.37-8.44zM12.05 21.3h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.8 1 .99-3.7-.23-.38a9.78 9.78 0 0 1-1.5-5.2c0-5.41 4.4-9.81 9.82-9.81 2.62 0 5.08 1.02 6.93 2.88a9.75 9.75 0 0 1 2.87 6.94c0 5.41-4.41 9.85-9.81 9.85zm5.38-7.35c-.29-.15-1.74-.86-2.01-.96-.27-.1-.47-.15-.66.15-.2.29-.76.95-.93 1.15-.17.2-.34.22-.63.07-.29-.14-1.22-.45-2.33-1.43-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.29.29-.48.1-.2.05-.36-.02-.51-.08-.15-.66-1.6-.91-2.19-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.51.07-.78.36-.27.29-1.02 1-1.02 2.44 0 1.44 1.05 2.83 1.19 3.02.15.2 2.06 3.15 5 4.41.7.3 1.24.48 1.67.62.7.22 1.34.19 1.84.12.56-.08 1.74-.71 1.98-1.4.25-.68.25-1.27.17-1.4-.07-.12-.27-.2-.56-.34z"
       />
     </svg>
   );
@@ -194,6 +206,9 @@ export function Bio() {
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="LinkedIn" style={{ color: ICON_COLOR }}>
             <LinkedInIcon />
           </a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="WhatsApp" style={{ color: ICON_COLOR }}>
+            <WhatsAppIcon />
+          </a>
         </div>
         <div className={styles.cards}>
           {cards.map((card) => (
@@ -235,6 +250,10 @@ export function Bio() {
                   </p>
                 ) : null}
                 <div className={styles.contactActions}>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.contactBtnLight}>
+                    <WhatsAppIcon size={19} />
+                    <span>WhatsApp</span>
+                  </a>
                   <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={styles.contactBtnLight}>
                     <LinkedInIcon size={19} />
                     <span>LinkedIn</span>
