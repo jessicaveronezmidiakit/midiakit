@@ -1,0 +1,352 @@
+.bio-page {
+  --wine: #45151f;
+  --wine-end: #230a10;
+  --wine-hover: #5c1f2b;
+  --bg: #f6f0ea;
+  --ink: #1c1a19;
+  --muted: #8a7768;
+  --line: rgba(28, 26, 25, 0.14);
+  background-color: var(--wine-end);
+  background-image: linear-gradient(90deg, var(--wine-end) 0%, var(--wine) 28%, var(--wine) 72%, var(--wine-end) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 1rem 2rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: inherit;
+  text-align: center;
+  color: var(--bg);
+}
+
+.bio-container {
+  max-width: 500px;
+  width: 100%;
+}
+
+.bio-perfil {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bio-socialRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1.3rem;
+}
+
+.bio-socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(246, 240, 234, 0.1);
+  border: 1px solid rgba(246, 240, 234, 0.35);
+  text-decoration: none;
+  color: var(--bg);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.bio-socialLink:hover {
+  background: rgba(246, 240, 234, 0.2);
+  border-color: var(--bg);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bio-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.bio-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  appearance: none;
+}
+
+.bio-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bio-card img {
+    transition: transform 0.3s ease;
+  }
+
+  .bio-card:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.bio-modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(20, 6, 9, 0.6);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.22s ease;
+}
+
+.bio-modal {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fbf8f5 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 50px rgba(28, 26, 25, 0.25);
+  color: var(--ink);
+  animation: scaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bio-modalClose {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.85rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(28, 26, 25, 0.06);
+  color: var(--ink);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.bio-modalClose:hover {
+  background: rgba(28, 26, 25, 0.12);
+  transform: scale(1.05);
+}
+
+.bio-modalEyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bio-modalBrand {
+  margin: 0.4rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.bio-contactCopyRow {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.7rem 0.7rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--line);
+}
+
+.bio-contactCopyValue {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.bio-contactCopyBtn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.bio-contactCopyBtn:hover {
+  background: var(--wine-hover);
+  transform: scale(1.05);
+}
+
+.bio-copiedMsg {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--wine);
+}
+
+.bio-cupomBox {
+  margin-top: 1.35rem;
+  padding: 1.15rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bio-cupomLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bio-cupomCode {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.bio-cupomInfo {
+  max-width: 280px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.bio-copyBtn {
+  margin-top: 0.35rem;
+  border: 1px solid rgba(28, 26, 25, 0.35);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bio-copyBtn:hover {
+  background: rgba(28, 26, 25, 0.06);
+  border-color: var(--ink);
+}
+
+.bio-siteBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.15rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: var(--wine);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 22px rgba(69, 21, 31, 0.25);
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+
+.bio-siteBtn:hover {
+  background: var(--wine-hover);
+  color: var(--bg);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(69, 21, 31, 0.32);
+}
+
+.bio-cupomHint {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bio-contactActions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.bio-contactBtnLight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  border: 1px solid rgba(28, 26, 25, 0.25);
+  transition: transform 0.15s, background 0.2s, border-color 0.2s;
+}
+
+.bio-contactBtnLight:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

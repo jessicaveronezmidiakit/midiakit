@@ -27,11 +27,20 @@ export function ScrollEffects() {
     const slides = [...scene.querySelectorAll<HTMLElement>(".slide")];
     const peekImg = peek.querySelector("img");
     const peekCap = peek.querySelector("figcaption");
-    const targets = slides.map((_, index) => ({
-      a: (index / slides.length) * Math.PI * 2 - Math.PI / 2,
-      r: index % 2 ? 0.82 : 1,
-      rot: ((index * 37) % 24) - 12,
-    }));
+    const orbit = slides.filter((slide) => slide.dataset.place !== "gap");
+    const targets = new Map(
+      orbit.map((slide, index) => [
+        slide,
+        {
+          a: (index / orbit.length) * Math.PI * 2 - Math.PI / 2,
+          r: index % 2 ? 0.82 : 1,
+          rot: ((index * 37) % 24) - 12,
+        },
+      ]),
+    );
+    slides
+      .filter((slide) => slide.dataset.place === "gap")
+      .forEach((slide) => targets.set(slide, { a: -Math.PI / 2, r: 0.43, rot: -6 }));
 
     if (!location.hash) {
       try {
@@ -105,14 +114,39 @@ export function ScrollEffects() {
       const originY = camera.top + camera.height * 0.6 - (stage.top + stage.height * (small ? 0.54 : 0.56));
       const flash = cam.querySelector<HTMLElement>(".flash");
       if (flash) flash.style.opacity = String(Math.max(0, 1 - Math.abs(progress - 0.05) / 0.04));
-      slides.forEach((slide, index) => {
+      const placed = slides.flatMap((slide, index) => {
+        const target = targets.get(slide);
+        if (!target) return [];
         const t = ease(clamp01((progress - 0.03 - index * 0.018) / 0.2));
-        const target = targets[index];
-        const x = originX + (Math.cos(target.a) * rx * target.r - originX) * t;
-        const y = originY + (Math.sin(target.a) * ry * target.r - originY) * t;
-        const out = clamp01((progress - 0.46) / 0.1);
-        slide.style.opacity = t > 0 ? String(1 - out) : "0";
-        slide.style.transform = `translate(${x}px, ${y}px) rotate(${target.rot * t}deg) scale(${0.15 + 0.85 * t + out * 0.4})`;
+        let aimX = Math.cos(target.a) * rx * target.r;
+        let aimY = Math.sin(target.a) * ry * target.r;
+        if (slide.dataset.place === "gap" && !small) aimY = -ry - Math.min(18, ry * 0.07);
+        return [{ slide, t, aimX, aimY, rot: target.rot, name: slide.querySelector("img")?.alt ?? "" }];
+      });
+      if (!small) {
+        const rowOrder = ["Renner", "MAC", "YSL", "Toda Up"];
+        const row = rowOrder.flatMap((name) => placed.filter((item) => item.name === name));
+        if (row.length === rowOrder.length) {
+          const gap = 28;
+          const widths = row.map((item) => {
+            const width = item.slide.offsetWidth;
+            const angle = (Math.abs(item.rot) * Math.PI) / 180;
+            return width * Math.cos(angle) + width * 0.75 * Math.sin(angle);
+          });
+          const total = widths.reduce((sum, width) => sum + width, 0) + gap * (row.length - 1);
+          let cursor = -total / 2;
+          row.forEach((item, index) => {
+            item.aimX = cursor + widths[index] / 2;
+            cursor += widths[index] + gap;
+          });
+        }
+      }
+      const out = clamp01((progress - 0.46) / 0.1);
+      placed.forEach((item) => {
+        const x = originX + (item.aimX - originX) * item.t;
+        const y = originY + (item.aimY - originY) * item.t;
+        item.slide.style.opacity = item.t > 0 ? String(1 - out) : "0";
+        item.slide.style.transform = `translate(${x}px, ${y}px) rotate(${item.rot * item.t}deg) scale(${0.15 + 0.85 * item.t + out * 0.4})`;
       });
       const film = ease(clamp01((progress - 0.46) / 0.14));
       cam.style.opacity = String(1 - film);

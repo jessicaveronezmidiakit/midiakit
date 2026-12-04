@@ -25,7 +25,7 @@ export function Hero() {
           </span>
           <span className="note n3" aria-hidden="true">
             <Arrow flip="y" />
-            formada por consultora de imagem & estilo
+            Consultora de imagem e estilo
           </span>
           <span className="bag-anchor" aria-hidden="true" />
         </div>

@@ -39,7 +39,7 @@ export const aboutParagraphs: AboutPart[][] = [
   ],
   [
     {
-      text: "O resultado já vem em números: em pouco mais de 1 ano de atuação nas redes sociais, Jéssica reúne mais de 50 mil seguidores no Instagram e 80 mil no TikTok, e já faturou mais de R$ 5 milhões em vídeos e lives no ",
+      text: "O resultado já vem em números: em pouco mais de 1 ano de atuação nas redes sociais, Jéssica reúne mais de 60 mil seguidores no Instagram e 70 mil no TikTok, e já faturou mais de R$ 5 milhões em vídeos e lives no ",
     },
     { text: "TikTok Shop", cap: "venda com narrativa e ao vivo", img: "/photos/jv-14.webp" },
     {
@@ -66,6 +66,11 @@ export const aboutParagraphs: AboutPart[][] = [
       text: ". Maximalista e intensa, só indica o que usa e acredita, e é essa curadoria honesta que sustenta a confiança da audiência. Para as marcas, isso significa recomendação com credibilidade e venda real.",
     },
   ],
+  [
+    {
+      text: "Jéssica compartilha seu estilo de vida e fala sobre moda, beleza e o universo feminino. Dos 7 estilos universais, os que mais a representam são o elegante, o sensual e o dramático. Com conhecimento técnico, sabe transitar por outros estilos quando necessário. Casada, divide com o marido, que ama musculação e às vezes aparece nos conteúdos, uma rotina leve e saudável e a paixão por viajar.",
+    },
+  ],
 ];
 
 export const aboutTags = ["Formação em imagem e estilo", "Curadoria honesta", "Dia a dia real", "TikTok Shop"];
@@ -88,7 +93,7 @@ export const totalFollowers = "130 mil";
 export const social = {
   instagram: {
     label: "Instagram",
-    followers: "50 mil",
+    followers: "60 mil",
     metrics: [
       { value: "5 mi", label: "contas alcançadas", cap: "Alcance" },
       { value: "257 mil", label: "interações", cap: "Interações" },
@@ -98,7 +103,7 @@ export const social = {
   },
   tiktok: {
     label: "TikTok",
-    followers: "80 mil",
+    followers: "70 mil",
     metrics: [
       { value: "7 mi", label: "visualizações de vídeos", cap: "Visualizações" },
       { value: "7 mi", label: "espectadores", cap: "Espectadores" },
@@ -123,7 +128,7 @@ export const audience = {
 };
 
 export const results = {
-  gmv: "R$ 1,8 mi",
+  gmv: "R$ 2 mi",
   gmvLabel: "faturamento total nos últimos 6 meses",
   cases: [
     { brand: "Gummy", product: "Suplementação", value: 800, display: "R$ 800 mil" },
@@ -178,6 +183,7 @@ export const brands = [
   { name: "Riachuelo", logo: "/marcas/riachuelo.webp" },
   { name: "Medicube", logo: "/marcas/medicube.webp" },
   { name: "Renner", logo: "/marcas/renner.webp" },
+  { name: "YSL", logo: "/marcas/ysl.webp" },
 ];
 
 export const measures = [

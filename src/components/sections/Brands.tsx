@@ -13,7 +13,7 @@ export function Band() {
   );
 }
 
-const reelLead = ["MAC", "Renner", "Medicube", "Toda Up", "C&A"];
+const reelLead = ["YSL", "MAC", "Renner", "Medicube", "Toda Up", "C&A"];
 
 export function Brands() {
   const reelBrands = [
@@ -53,7 +53,7 @@ export function Brands() {
         </div>
         <div id="slides">
           {brands.map((brand) => (
-            <div className="slide" key={brand.name}>
+            <div className="slide" key={brand.name} data-place={brand.name === "YSL" ? "gap" : undefined}>
               <img src={brand.logo} alt={brand.name} />
             </div>
           ))}

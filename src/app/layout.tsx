@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import { contact, creator, totalFollowers } from "@/content/midia-kit";
 import "./globals.css";
+import "./bio/bio.css";
 
 const display = Newsreader({
   variable: "--font-display",
