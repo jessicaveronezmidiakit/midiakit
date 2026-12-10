@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Instrument_Serif, Syne } from "next/font/google";
+import { Cormorant_Garamond, Instrument_Serif, Syne } from "next/font/google";
 import { aboutParagraphs } from "@/content/midia-kit";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap" });
 const syne = Syne({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
@@ -13,19 +12,11 @@ const about = aboutParagraphs.map((paragraph) => paragraph.map((part) => part.te
 
 const specimens = [
   {
-    id: "newsreader",
-    name: "Newsreader",
-    tone: "Atual",
-    note: "A fonte do mídia kit hoje. Editorial, com um itálico calmo e boa leitura no texto longo.",
-    family: "var(--serif)",
-    single: false,
-  },
-  {
     id: "bodoni",
     name: "Bodoni Moda",
-    tone: "Dramática",
-    note: "Contraste alto, como capa de revista. O nome fica imponente e o texto, mais fino.",
-    className: bodoni.className,
+    tone: "Atual",
+    note: "A fonte do mídia kit. Contraste alto nos títulos e no nome; o texto corrido fica na Inter.",
+    family: "var(--serif)",
     single: false,
   },
   {
@@ -71,7 +62,7 @@ export default function FontesPage() {
           </a>
           <h1>Fontes</h1>
           <p className="fontes-lead">
-            Cinco caminhos para apresentar o nome, o texto de Sobre mim e uma frase em caixa alta. A primeira é a
+            Quatro caminhos para apresentar o nome, o texto de Sobre mim e uma frase em caixa alta. A primeira é a
             fonte usada hoje.
           </p>
           <ul className="fontes-index">

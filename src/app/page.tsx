@@ -6,7 +6,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Band, Brands } from "@/components/sections/Brands";
 import { About } from "@/components/sections/About";
 import { Social } from "@/components/sections/Social";
-import { Videos } from "@/components/sections/Videos";
 import { Gallery } from "@/components/sections/Gallery";
 import { Audience } from "@/components/sections/Audience";
 import { Results } from "@/components/sections/Results";
@@ -25,7 +24,6 @@ export default function Home() {
       <Brands />
       <About />
       <Social />
-      <Videos />
       <Gallery />
       <Audience />
       <Results />

@@ -78,7 +78,6 @@ export const aboutTags = ["Formação em imagem e estilo", "Curadoria honesta", 
 export const navLinks = [
   { href: "/#sobre", label: "Sobre" },
   { href: "/#redes", label: "Redes" },
-  { href: "/#videos", label: "Vídeos" },
   { href: "/#publico", label: "Público" },
   { href: "/#resultados", label: "Resultados" },
   { href: "/#formatos", label: "Formatos" },
