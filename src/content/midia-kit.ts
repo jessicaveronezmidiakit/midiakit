@@ -131,15 +131,15 @@ export const results = {
   gmvLabel: "faturamento total nos últimos 6 meses",
   cases: [
     { brand: "Gummy", product: "Suplementação", value: 800, display: "R$ 800 mil" },
-    { brand: "Toda Up", product: "Sutiã", value: 500, display: "R$ 500 mil" },
-    { brand: "Arara Sport", product: "", value: 360, display: "R$ 360 mil" },
-    { brand: "Emili Modas", product: "Conjunto de alfaiataria", value: 180, display: "R$ 180 mil" },
+    { brand: "Toda Up", product: "Lingerie", value: 500, display: "R$ 500 mil" },
+    { brand: "Arara Sport", product: "Moda fitness", value: 360, display: "R$ 360 mil" },
+    { brand: "Emili Modas", product: "Moda", value: 180, display: "R$ 180 mil" },
     { brand: "Lorizze", product: "Sapatos", value: 100, display: "R$ 100 mil" },
     { brand: "Riachuelo", product: "Moda", value: 25, display: "R$ 25 mil" },
-    { brand: "ARM Fitness", product: "", value: 20, display: "R$ 20 mil" },
-    { brand: "Insider", product: "", value: 15, display: "R$ 15 mil" },
-    { brand: "C&A", product: "Calça petit", value: 12, display: "R$ 12 mil" },
-    { brand: "Simple Organic", product: "Ball de olhos", value: 10, display: "R$ 10 mil" },
+    { brand: "ARM Fitness", product: "Moda fitness", value: 20, display: "R$ 20 mil" },
+    { brand: "Insider", product: "Moda", value: 15, display: "R$ 15 mil" },
+    { brand: "C&A", product: "Moda", value: 12, display: "R$ 12 mil" },
+    { brand: "Simple Organic", product: "Beauty", value: 10, display: "R$ 10 mil" },
   ],
 };
 
@@ -187,7 +187,7 @@ export const brands = [
 
 export const measures = [
   { label: "Altura", value: "1,61 m" },
-  { label: "Busto", value: "88 cm" },
+  { label: "Busto", value: "87 cm" },
   { label: "Cintura", value: "67 cm" },
   { label: "Quadril", value: "98 cm" },
   { label: "Jeans", value: "36" },

@@ -16,7 +16,7 @@ export function Hero() {
           <span className="frame" />
           <img className="cut" src="/generated/cutout-trench-v2.webp" alt="Jéssica Veronez de trench coat caramelo, braços cruzados" />
           <span className="note n1" aria-hidden="true">
-            estilo com verdade
+            Moda, beleza e autenticidade
             <Arrow />
           </span>
           <span className="note n2" aria-hidden="true">
